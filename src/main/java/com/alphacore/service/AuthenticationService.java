@@ -1,6 +1,7 @@
 package com.alphacore.service;
 
 import com.alphacore.model.OtpVerification;
+import com.alphacore.model.LoginResponse;
 import com.alphacore.model.TbUser;
 import com.alphacore.model.UserCredentials;
 import com.alphacore.repository.OtpRepository;
@@ -41,9 +42,14 @@ public class AuthenticationService {
     // =========================
     // LOGIN
     // =========================
-    public String login(String email, String password) {
+ // =========================
+ // LOGIN
+ // =========================
+    public LoginResponse login(String email, String password) {
 
-        System.out.println("LOGIN EMAIL: " + email);
+        System.out.println("=================================");
+        System.out.println("LOGIN EMAIL = " + email);
+        System.out.println("=================================");
 
         if (email == null || email.isBlank()) {
             throw new RuntimeException("Email is required");
@@ -77,7 +83,13 @@ public class AuthenticationService {
 
         emailService.sendOtp(email, otp);
 
-        return "OTP_SENT";
+        return new LoginResponse(
+                "OTP_SENT",
+                user.getEmail(),
+                user.getCustomerId() != null
+                        ? user.getCustomerId().toString()
+                        : null
+        );
     }
 
     // =========================

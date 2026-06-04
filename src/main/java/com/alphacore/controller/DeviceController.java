@@ -37,6 +37,27 @@ public class DeviceController {
 
         return deviceRepository.findAll();
     }
+    
+ // GET DEVICES BY CUSTOMER
+    // =====================================
+
+    @GetMapping("/customer/{customerId}")
+    public List<Device> getDevicesByCustomer(
+            @PathVariable UUID customerId) {
+
+        return deviceRepository.findByCustomerId(customerId);
+    }
+
+    // =====================================
+    // TOTAL DEVICES BY CUSTOMER
+    // =====================================
+
+    @GetMapping("/customer/{customerId}/count")
+    public Long getTotalDevicesByCustomer(
+            @PathVariable UUID customerId) {
+
+        return deviceRepository.countByCustomerId(customerId);
+    }
 
     // =====================================
     // GET DEVICE BY ID

@@ -18,6 +18,11 @@ public class EmailService {
     // =========================
     public void sendOtp(String toEmail, String otp) {
 
+        System.out.println("=================================");
+        System.out.println("SENDING OTP TO = " + toEmail);
+        System.out.println("OTP = " + otp);
+        System.out.println("=================================");
+
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(toEmail);
         message.setSubject("Your OTP Code");
@@ -34,6 +39,11 @@ public class EmailService {
             String subject,
             String body
     ) {
+
+        System.out.println("=================================");
+        System.out.println("SENDING EMAIL TO = " + toEmail);
+        System.out.println("SUBJECT = " + subject);
+        System.out.println("=================================");
 
         SimpleMailMessage message = new SimpleMailMessage();
 

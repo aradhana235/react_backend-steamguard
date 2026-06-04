@@ -1,9 +1,7 @@
 package com.alphacore.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 import java.util.UUID;
-import com.alphacore.model.Role;
 
 @Entity
 @Table(name = "tb_user")
@@ -26,30 +24,12 @@ public class TbUser {
     @Column(name = "authority", nullable = false)
     private Role authority;
 
-//    @Column(nullable = false)
-//    private Boolean active = true;
-//
-//    private LocalDateTime createdAt;
-//    private LocalDateTime updatedAt;
-
     // =========================
-    // LIFECYCLE METHODS
+    // CUSTOMER ID
     // =========================
 
-//    @PrePersist
-//    public void onCreate() {
-//        if (id == null) {
-//            id = UUID.randomUUID();
-//        }
-//        createdAt = LocalDateTime.now();
-//        updatedAt = LocalDateTime.now();
-//        active = true;
-//    }
-
-//    @PreUpdate
-//    public void onUpdate() {
-//        updatedAt = LocalDateTime.now();
-//    }
+    @Column(name = "customer_id")
+    private UUID customerId;
 
     // =========================
     // GETTERS & SETTERS
@@ -95,19 +75,15 @@ public class TbUser {
         this.authority = authority;
     }
 
-//    public Boolean getActive() {
-//        return active;
-//    }
-//
-//    public void setActive(Boolean active) {
-//        this.active = active;
-//    }
-//
-//    public LocalDateTime getCreatedAt() {
-//        return createdAt;
-//    }
-//
-//    public LocalDateTime getUpdatedAt() {
-//        return updatedAt;
-//    }
+    // =========================
+    // CUSTOMER ID
+    // =========================
+
+    public UUID getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(UUID customerId) {
+        this.customerId = customerId;
+    }
 }

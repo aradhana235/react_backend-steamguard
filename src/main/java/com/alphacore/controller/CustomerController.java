@@ -4,10 +4,10 @@ import com.alphacore.model.Customer;
 import com.alphacore.repository.CustomerRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -18,31 +18,30 @@ public class CustomerController {
     @Autowired
     private CustomerRepository customerRepository;
 
-    // GET ALL
+    // ================= GET ALL =================
     @GetMapping
     public List<Customer> getAllCustomers() {
         return customerRepository.findAll();
     }
 
-    // GET BY ID
+    // ================= GET BY ID (FIXED) =================
     @GetMapping("/{id}")
-    public Optional<Customer> getCustomerById(
-            @PathVariable UUID id
-    ) {
-        return customerRepository.findById(id);
+    public ResponseEntity<Customer> getCustomerById(@PathVariable UUID id) {
+
+        return customerRepository.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
-    // CREATE
+    // ================= CREATE =================
     @PostMapping
-    public Customer createCustomer(
-            @RequestBody Customer customer
-    ) {
+    public Customer createCustomer(@RequestBody Customer customer) {
         return customerRepository.save(customer);
     }
 
-    // UPDATE
+    // ================= UPDATE =================
     @PutMapping("/{id}")
-    public Customer updateCustomer(
+    public ResponseEntity<Customer> updateCustomer(
             @PathVariable UUID id,
             @RequestBody Customer updatedCustomer
     ) {
@@ -55,23 +54,21 @@ public class CustomerController {
                     customer.setPhone(updatedCustomer.getPhone());
                     customer.setZip(updatedCustomer.getZip());
 
-                    return customerRepository.save(customer);
+                    return ResponseEntity.ok(customerRepository.save(customer));
 
-                }).orElseThrow(() ->
-                        new RuntimeException(
-                                "Customer not found with id " + id
-                        )
-                );
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 
-    // DELETE
+    // ================= DELETE =================
     @DeleteMapping("/{id}")
-    public String deleteCustomer(
-            @PathVariable UUID id
-    ) {
+    public ResponseEntity<String> deleteCustomer(@PathVariable UUID id) {
+
+        if (!customerRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
 
         customerRepository.deleteById(id);
-
-        return "Customer deleted successfully";
+        return ResponseEntity.ok("Customer deleted successfully");
     }
 }
