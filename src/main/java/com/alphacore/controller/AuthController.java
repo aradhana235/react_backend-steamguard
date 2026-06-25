@@ -1,7 +1,6 @@
 package com.alphacore.controller;
 
 import com.alphacore.model.LoginRequest;
-
 import com.alphacore.model.OtpRequest;
 import com.alphacore.model.ForgotPasswordRequest;
 import com.alphacore.model.ResetPasswordRequest;
@@ -25,10 +24,15 @@ public class AuthController {
     // =========================
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+
         return ResponseEntity.ok(
-            authenticationService.login(request.getEmail(), request.getPassword())
+                authenticationService.login(
+                        request.getEmail(),
+                        request.getPassword()
+                )
         );
     }
+
     // =========================
     // VERIFY OTP
     // =========================
@@ -42,7 +46,20 @@ public class AuthController {
 
         return ResponseEntity.ok(result);
     }
-    
+
+    // =========================
+    // RESEND OTP
+    // =========================
+    @PostMapping("/resend-otp")
+    public ResponseEntity<?> resendOtp(@RequestBody OtpRequest request) {
+
+        authenticationService.resendOtp(
+                request.getEmail()
+        );
+
+        return ResponseEntity.ok("OTP resent successfully");
+    }
+
     // =========================
     // FORGOT PASSWORD
     // =========================
@@ -71,5 +88,4 @@ public class AuthController {
 
         return ResponseEntity.ok("Password updated successfully");
     }
-
 }

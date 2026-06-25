@@ -143,6 +143,48 @@ public class AuthenticationService {
     }
     
  // =========================
+ // RESEND OTP
+ // =========================
+ public void resendOtp(String email) {
+
+     if (email == null || email.isBlank()) {
+         throw new RuntimeException("Email is required");
+     }
+
+     TbUser user = userRepository.findByEmail(email)
+             .orElseThrow(() -> new RuntimeException("User not found"));
+
+     // Latest OTP check (optional but recommended)
+     OtpVerification latestOtp =
+             otpRepository.findTopByUserIdOrderByCreatedAtDesc(user.getId());
+
+     if (latestOtp != null &&
+         latestOtp.getCreatedAt() != null &&
+         latestOtp.getCreatedAt().plusSeconds(30)
+                 .isAfter(LocalDateTime.now())) {
+
+         throw new RuntimeException(
+                 "Please wait 30 seconds before requesting another OTP"
+         );
+     }
+
+     String otp = generateOtp();
+
+     OtpVerification otpEntity = new OtpVerification();
+     otpEntity.setUserId(user.getId());
+     otpEntity.setOtpHash(passwordEncoder.encode(otp));
+     otpEntity.setPurpose("LOGIN");
+     otpEntity.setExpiresAt(LocalDateTime.now().plusMinutes(5));
+     otpEntity.setIsUsed(false);
+     otpEntity.setAttemptCount(0);
+     otpEntity.setCreatedAt(LocalDateTime.now());
+
+     otpRepository.save(otpEntity);
+
+     emailService.sendOtp(email, otp);
+ }
+    
+ // =========================
  // FORGOT PASSWORD
  // =========================
  public void forgotPassword(String email) {
